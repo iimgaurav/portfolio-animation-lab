@@ -1,0 +1,20 @@
+{
+  "name": "portfolio-animation-lab",
+  "version": "1.0.0",
+  "description": "Staging and scenario-testing lab for the portfolio animation engine",
+  "private": true,
+  "license": "MIT",
+  "homepage": "https://iimgaurav.github.io/portfolio-animation-lab/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/iimgaurav/portfolio-animation-lab.git"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check frontend/js/animations.js && node --check frontend/js/script.js",
+    "serve": "npx --yes http-server frontend -p 8080"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

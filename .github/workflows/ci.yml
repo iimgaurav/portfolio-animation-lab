@@ -1,0 +1,73 @@
+name: CI & Pages Preview
+
+on:
+  push:
+    branches: [main, "feat/**", "fix/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "animation-lab-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: "🔍 Validate & Scenario Tests"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Syntax check
+        run: npm run check
+
+      - name: Run automated scenario tests
+        run: npm test
+
+      - name: Verify critical frontend files
+        run: |
+          for f in frontend/index.html frontend/blogs.html frontend/css/style.css frontend/js/animations.js frontend/js/script.js; do
+            test -s "$f" || { echo "❌ Missing or empty: $f"; exit 1; }
+            echo "✅ $f"
+          done
+
+      - name: Job summary
+        run: |
+          echo "## 🧪 Animation Lab CI" >> $GITHUB_STEP_SUMMARY
+          echo "| Check | Status |" >> $GITHUB_STEP_SUMMARY
+          echo "|-------|--------|" >> $GITHUB_STEP_SUMMARY
+          echo "| JS syntax | ✅ |" >> $GITHUB_STEP_SUMMARY
+          echo "| Unit & 32-scenario matrix | ✅ |" >> $GITHUB_STEP_SUMMARY
+          echo "| Frontend assets | ✅ |" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Branch:** \`${{ github.ref_name }}\`" >> $GITHUB_STEP_SUMMARY
+
+  deploy:
+    name: "🚀 Publish Preview to GitHub Pages"
+    needs: ci
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: "./frontend"
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Preview summary
+        run: |
+          echo "## 🚀 Preview deployed" >> $GITHUB_STEP_SUMMARY
+          echo "URL: ${{ steps.deployment.outputs.page_url }}" >> $GITHUB_STEP_SUMMARY
