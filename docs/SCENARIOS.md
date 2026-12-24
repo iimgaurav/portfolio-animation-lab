@@ -6,13 +6,13 @@ Every preset is tested across the following dimensions.
 
 | Dimension | Values |
 |-----------|--------|
-| Preset | `data-flow`, `aurora`, `particles`, `off` |
+| Preset | `ambient`, `data-flow`, `aurora`, `particles`, `off` |
 | Theme | `dark`, `light` |
 | Viewport | desktop 1440×900, mobile 390×844 |
 | Reduced motion | `false`, `true` |
 | Session events | query override, invalid query fallback, stored preference, preset switching mid-session, tab hide/show, resize, canvas rendering (20 frames) |
 
-Total: **32 scenario combinations** plus 13 unit/static checks.
+Total: **40 scenario combinations** plus 14 unit/static checks.
 
 ## Manual (browser preview)
 
@@ -20,7 +20,7 @@ Open `https://iimgaurav.github.io/portfolio-animation-lab/` or `http://localhost
 
 | # | Scenario | URL / action | Expected |
 |---|----------|--------------|----------|
-| 1 | Default new animation | `/` | `data-flow` active, packets stream across lanes, switcher visible |
+| 1 | Default new animation | `/` | `ambient` active, soft light orbs + cursor spotlight + subtle hero entrance, switcher visible |
 | 2 | Aurora preset | `/?anim=aurora` | Soft drifting gradients, no jank |
 | 3 | Baseline network | `/?anim=particles` | Original constellation behavior preserved |
 | 4 | Static mode | `/?anim=off` | Canvas cleared, CSS decorative motion stopped |

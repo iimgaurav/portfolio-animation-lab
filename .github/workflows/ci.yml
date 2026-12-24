@@ -46,7 +46,7 @@ jobs:
           echo "| Check | Status |" >> $GITHUB_STEP_SUMMARY
           echo "|-------|--------|" >> $GITHUB_STEP_SUMMARY
           echo "| JS syntax | ✅ |" >> $GITHUB_STEP_SUMMARY
-          echo "| Unit & 32-scenario matrix | ✅ |" >> $GITHUB_STEP_SUMMARY
+          echo "| Unit & 40-scenario matrix | ✅ |" >> $GITHUB_STEP_SUMMARY
           echo "| Frontend assets | ✅ |" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "**Branch:** \`${{ github.ref_name }}\`" >> $GITHUB_STEP_SUMMARY

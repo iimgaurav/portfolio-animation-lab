@@ -1,6 +1,7 @@
 ## What changed
 
 ## Presets / scenarios verified
+- [ ] `ambient`
 - [ ] `data-flow`
 - [ ] `aurora`
 - [ ] `particles`

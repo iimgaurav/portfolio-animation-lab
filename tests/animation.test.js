@@ -4,12 +4,12 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createEnv } = require('./helpers');
 
-const ALL_PRESETS = ['data-flow', 'aurora', 'particles', 'off'];
+const ALL_PRESETS = ['ambient', 'data-flow', 'aurora', 'particles', 'off'];
 
 test('all presets are registered with metadata', () => {
     const { api } = createEnv();
     assert.deepEqual([...api.PRESETS].map(p => p.id), ALL_PRESETS);
-    assert.equal(api.DEFAULT_PRESET, 'data-flow');
+    assert.equal(api.DEFAULT_PRESET, 'ambient');
     assert.equal(api.REDUCED_MOTION_PRESET, 'off');
     for (const preset of api.PRESETS) {
         assert.ok(preset.label && preset.description, `missing metadata for ${preset.id}`);
@@ -18,13 +18,13 @@ test('all presets are registered with metadata', () => {
     assert.equal(api.isValidPreset('unknown'), false);
 });
 
-test('default initialization selects data-flow and builds switcher', () => {
+test('default initialization selects ambient and builds switcher', () => {
     const env = createEnv();
     const controller = env.api.init(env.canvas);
-    assert.equal(controller.preset, 'data-flow');
-    assert.equal(env.attrs['data-animation'], 'data-flow');
-    assert.equal(env.store.get('portfolio-animation'), 'data-flow');
-    assert.equal(env.document.getElementById('animation-switcher').selectEl.value, 'data-flow');
+    assert.equal(controller.preset, 'ambient');
+    assert.equal(env.attrs['data-animation'], 'ambient');
+    assert.equal(env.store.get('portfolio-animation'), 'ambient');
+    assert.equal(env.document.getElementById('animation-switcher').selectEl.value, 'ambient');
     assert.ok(env.rafQueue.size > 0, 'animation loop should be scheduled');
     controller.destroy();
     assert.equal(env.document.getElementById('animation-switcher'), null);
@@ -90,8 +90,8 @@ test('hidden tab pauses the loop and visible tab resumes it', () => {
 test('canvas resizes to device pixel ratio without exceeding cap', () => {
     const env = createEnv({ width: 800, height: 600, devicePixelRatio: 3 });
     const controller = env.api.init(env.canvas);
-    assert.equal(env.canvas.width, 1600);
-    assert.equal(env.canvas.height, 1200);
+    assert.equal(env.canvas.width, 1200); // ambient caps DPR at 1.5
+    assert.equal(env.canvas.height, 900);
     controller.destroy();
 });
 

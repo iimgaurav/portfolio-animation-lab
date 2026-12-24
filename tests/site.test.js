@@ -26,6 +26,8 @@ test('all HTML pages wire up the animation engine in the right order', () => {
 test('CSS includes switcher styles and reduced-motion handling', () => {
     const css = fs.readFileSync(path.join(FRONTEND, 'css', 'style.css'), 'utf8');
     assert.match(css, /\.animation-switcher\s*\{/);
+    assert.match(css, /\[data-animation="ambient"\]/);
+    assert.match(css, /@keyframes ambient-rise/);
     assert.match(css, /\[data-animation="off"\]/);
     assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
 });

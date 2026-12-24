@@ -15,6 +15,7 @@ Thanks for helping improve the portfolio animations.
 - Add an entry to `PRESETS` in `frontend/js/animations.js`.
 - Implement a `BaseAnimation` subclass and register it in `createAnimation()`.
 - Add the preset to `ALL_PRESETS` in `tests/animation.test.js` and `PRESETS` in `tests/scenarios.test.js`.
+- Add it to the PR checklist in `.github/PULL_REQUEST_TEMPLATE.md` and the tables in `README.md` / `docs/SCENARIOS.md`.
 - Document it in `README.md` and `docs/SCENARIOS.md`.
 
 ## Definition of done

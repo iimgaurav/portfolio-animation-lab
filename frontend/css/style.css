@@ -3649,3 +3649,19 @@ img {
     }
     .animation-switcher-label { display: none; }
 }
+
+/* ===== AMBIENT HERO ENTRANCE ===== */
+@keyframes ambient-rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+[data-animation="ambient"] .hero-container > * {
+    animation: ambient-rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+[data-animation="ambient"] .hero-container > :nth-child(1) { animation-delay: 0.05s; }
+[data-animation="ambient"] .hero-container > :nth-child(2) { animation-delay: 0.15s; }
+[data-animation="ambient"] .hero-container > :nth-child(3) { animation-delay: 0.25s; }
+[data-animation="ambient"] .hero-container > :nth-child(4) { animation-delay: 0.35s; }
+[data-animation="ambient"] .hero-container > :nth-child(5) { animation-delay: 0.45s; }

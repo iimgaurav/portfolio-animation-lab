@@ -2,7 +2,7 @@
 
 [![CI & Pages Preview](https://github.com/iimgaurav/portfolio-animation-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/iimgaurav/portfolio-animation-lab/actions/workflows/ci.yml)
 [![GitHub Pages](https://img.shields.io/badge/preview-live-2ea44f?logo=github&logoColor=white)](https://iimgaurav.github.io/portfolio-animation-lab/)
-[![Tests](https://img.shields.io/badge/tests-17%20passing-brightgreen)](tests/)
+[![Tests](https://img.shields.io/badge/tests-18%20passing-brightgreen)](tests/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Staging and scenario-testing repository for the animations on [Gaurav Kumar's portfolio](https://iimgaurav.github.io/). Experiment with switchable background animations, verify every theme/viewport/accessibility scenario, then promote the winner to the live site with confidence.
@@ -13,8 +13,9 @@ Staging and scenario-testing repository for the animations on [Gaurav Kumar's po
 
 | Preset | `?anim=` | Description |
 |--------|----------|-------------|
-| **Data Flow** *(default)* | `data-flow` | New flagship animation — luminous data packets streaming along sinusoidal pipeline lanes with pulsing stage nodes and cursor-reactive glow |
+| **Ambient Glow** *(default)* | `ambient` | Portfolio-grade subtle motion — soft drifting light orbs, a gentle cursor spotlight, and a restrained staggered hero entrance |
 | **Aurora** | `aurora` | Lightweight drifting radial gradients, theme-aware and mobile friendly |
+| **Data Flow** | `data-flow` | Experimental data-packet lanes with pulsing stage nodes and cursor glow |
 | **Particles** | `particles` | Original 80-node constellation network, kept as an A/B baseline |
 | **Static** | `off` | Clears the canvas and disables decorative CSS motion |
 
@@ -38,14 +39,14 @@ portfolio-animation-lab/
 ## 🚀 Quick Start
 
 ```bash
-npm test          # 17 tests, including 32 preset x theme x viewport x reduced-motion cases
+npm test          # 18 tests, including 40 preset x theme x viewport x reduced-motion cases
 npm run check     # JS syntax validation
 npm run serve     # http://localhost:8080
 ```
 
 ## 🧪 Scenario Coverage
 
-- **32 automated scenarios**: 4 presets × 2 themes × 2 viewports × reduced-motion on/off, including mid-session switching and multi-frame canvas rendering.
+- **40 automated scenarios**: 5 presets × 2 themes × 2 viewports × reduced-motion on/off, including mid-session switching and multi-frame canvas rendering.
 - **Interactive checks**: query override, invalid fallback, persistence, tab visibility pause/resume, DPR-aware resize, reduced-motion default, all 8 HTML pages.
 - Full checklist: [docs/SCENARIOS.md](docs/SCENARIOS.md).
 

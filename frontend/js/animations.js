@@ -1,15 +1,16 @@
 /* ===== SWITCHABLE PORTFOLIO ANIMATION ENGINE =====
- * Presets: data-flow (default), aurora, particles (baseline), off
+ * Presets: ambient (default), aurora, data-flow, particles (baseline), off
  * Control: ?anim=<id> query param, switcher UI, or localStorage('portfolio-animation')
  */
 (function (global) {
     'use strict';
 
     const STORAGE_KEY = 'portfolio-animation';
-    const DEFAULT_PRESET = 'data-flow';
+    const DEFAULT_PRESET = 'ambient';
     const REDUCED_MOTION_PRESET = 'off';
 
     const PRESETS = [
+        { id: 'ambient', label: 'Ambient Glow', description: 'Soft drifting light and cursor spotlight' },
         { id: 'data-flow', label: 'Data Flow', description: 'Streaming data packets along pipeline lanes' },
         { id: 'aurora', label: 'Aurora', description: 'Soft drifting gradient light' },
         { id: 'particles', label: 'Particles', description: 'Original constellation network' },
@@ -36,9 +37,13 @@
             this.time = 0;
         }
 
+        maxDpr() {
+            return 2;
+        }
+
         resize(dpr) {
             if (!this.canvas) return;
-            const ratio = Math.min(dpr || 1, 2);
+            const ratio = Math.min(dpr || 1, this.maxDpr());
             this.width = global.innerWidth || 1280;
             this.height = global.innerHeight || 720;
             this.canvas.width = Math.floor(this.width * ratio);
@@ -62,6 +67,69 @@
         render() {}
 
         destroy() {}
+    }
+
+    /* --- Ambient Glow: soft drifting light orbs + subtle cursor spotlight --- */
+    class AmbientGlowAnimation extends BaseAnimation {
+        constructor(canvas) {
+            super(canvas);
+            this.blobs = [
+                { x: 0.18, y: 0.22, r: 0.34, sx: 0.00022, sy: 0.00017, phase: 0.4, color: 'primary', alpha: 0.13 },
+                { x: 0.82, y: 0.18, r: 0.30, sx: 0.00018, sy: 0.00024, phase: 2.2, color: 'accent', alpha: 0.10 },
+                { x: 0.62, y: 0.72, r: 0.36, sx: 0.00015, sy: 0.00020, phase: 4.1, color: 'blue', alpha: 0.09 }
+            ];
+            this.spot = { x: -1000, y: -1000, tx: -1000, ty: -1000, strength: 0 };
+        }
+
+        maxDpr() {
+            return 1.5;
+        }
+
+        handleMouse(x, y) {
+            this.spot.tx = x;
+            this.spot.ty = y;
+            if (this.spot.x < -500) {
+                this.spot.x = x;
+                this.spot.y = y;
+            }
+        }
+
+        render() {
+            const ctx = this.ctx;
+            if (!ctx) return;
+            const isDark = this.canvas.ownerDocument.documentElement.getAttribute('data-theme') !== 'light';
+            const c = palette(isDark ? 'dark' : 'light');
+            const scale = Math.max(this.width, this.height);
+            this.time += 1;
+            this.clear();
+
+            this.blobs.forEach(blob => {
+                const x = (blob.x + Math.sin(this.time * blob.sx + blob.phase) * 0.08) * this.width;
+                const y = (blob.y + Math.cos(this.time * blob.sy + blob.phase) * 0.06) * this.height;
+                const radius = scale * blob.r;
+                const alpha = isDark ? blob.alpha : blob.alpha * 0.7;
+                const grad = ctx.createRadialGradient(x, y, 0, x, y, radius);
+                grad.addColorStop(0, `rgba(${c[blob.color]}, ${alpha})`);
+                grad.addColorStop(0.55, `rgba(${c[blob.color]}, ${alpha * 0.35})`);
+                grad.addColorStop(1, `rgba(${c[blob.color]}, 0)`);
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, this.width, this.height);
+            });
+
+            this.spot.x += (this.spot.tx - this.spot.x) * 0.08;
+            this.spot.y += (this.spot.ty - this.spot.y) * 0.08;
+            if (this.spot.tx > -500) this.spot.strength = Math.min(1, this.spot.strength + 0.02);
+
+            if (this.spot.strength > 0.01) {
+                const radius = Math.min(360, scale * 0.35);
+                const grad = ctx.createRadialGradient(this.spot.x, this.spot.y, 0, this.spot.x, this.spot.y, radius);
+                const alpha = (isDark ? 0.09 : 0.06) * this.spot.strength;
+                grad.addColorStop(0, `rgba(${c.accent}, ${alpha})`);
+                grad.addColorStop(1, `rgba(${c.accent}, 0)`);
+                ctx.fillStyle = grad;
+                ctx.fillRect(this.spot.x - radius, this.spot.y - radius, radius * 2, radius * 2);
+            }
+        }
     }
 
     /* --- Data Flow: animated packets travelling along sinusoidal pipeline lanes --- */
@@ -196,6 +264,10 @@
             ];
         }
 
+        maxDpr() {
+            return 1.5;
+        }
+
         render() {
             const ctx = this.ctx;
             if (!ctx) return;
@@ -301,11 +373,12 @@
 
     function createAnimation(id, canvas) {
         switch (id) {
+            case 'ambient': return new AmbientGlowAnimation(canvas);
             case 'data-flow': return new DataFlowAnimation(canvas);
             case 'aurora': return new AuroraAnimation(canvas);
             case 'particles': return new ParticleNetworkAnimation(canvas);
             case 'off': return new StaticAnimation(canvas);
-            default: return new DataFlowAnimation(canvas);
+            default: return new AmbientGlowAnimation(canvas);
         }
     }
 

@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createEnv } = require('./helpers');
 
-const PRESETS = ['data-flow', 'aurora', 'particles', 'off'];
+const PRESETS = ['ambient', 'data-flow', 'aurora', 'particles', 'off'];
 const THEMES = ['dark', 'light'];
 const VIEWPORTS = [
     { name: 'desktop', width: 1440, height: 900, devicePixelRatio: 1 },
@@ -31,7 +31,8 @@ test('scenario matrix: every preset x theme x viewport x reduced-motion renders 
                         const controller = env.api.init(env.canvas);
                         assert.equal(controller.preset, preset, label);
                         assert.equal(env.attrs['data-animation'], preset, label);
-                        assert.equal(env.canvas.width, viewport.width * Math.min(viewport.devicePixelRatio, 2), label);
+                        const dprCap = preset === 'ambient' || preset === 'aurora' ? 1.5 : 2;
+                        assert.equal(env.canvas.width, Math.floor(viewport.width * Math.min(viewport.devicePixelRatio, dprCap)), label);
 
                         controller.animation.handleMouse(viewport.width / 2, viewport.height / 2);
                         env.flushFrames(10);
